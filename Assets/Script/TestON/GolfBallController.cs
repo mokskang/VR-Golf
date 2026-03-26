@@ -1,0 +1,95 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation;
+
+public class GolfBallController : MonoBehaviour
+{
+    [Header("References")]
+    public TeleportationProvider teleportationProvider;
+    public Transform playerOrigin; // XR Origin (VR)
+
+    [Header("Settings")]
+    public float stopVelocityThreshold = 0.05f;  // ball is "stopped" below this speed
+    public float checkDelay = 1.5f;               // wait before checking if stopped
+    public float teleportOffsetDistance = 1.2f;   // how far behind ball player stands
+
+    private Rigidbody rb;
+    private bool ballWasHit = false;
+    private bool teleportDone = false;
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
+
+    // Call this when ball is hit
+    public void OnBallHit()
+    {
+        ballWasHit = true;
+        teleportDone = false;
+        StartCoroutine(WaitAndCheckStop());
+    }
+
+    IEnumerator WaitAndCheckStop()
+    {
+        // Wait a moment so ball actually starts moving first
+        yield return new WaitForSeconds(checkDelay);
+
+        // Keep checking until ball stops
+        while (rb.linearVelocity.magnitude > stopVelocityThreshold)
+        {
+            yield return new WaitForSeconds(0.3f);
+        }
+
+        // Ball has stopped!
+        if (!teleportDone)
+        {
+            teleportDone = true;
+            TeleportPlayerToBall();
+        }
+    }
+
+    void TeleportPlayerToBall()
+    {
+        // Calculate position behind the ball facing the hole direction
+        Vector3 playerForward = playerOrigin.forward;
+        Vector3 teleportPosition = transform.position
+                                 - playerForward * teleportOffsetDistance;
+
+        // Keep on ground level
+        teleportPosition.y = playerOrigin.position.y;
+
+        // Perform teleport
+        TeleportRequest request = new TeleportRequest()
+        {
+            destinationPosition = teleportPosition,
+            destinationRotation = playerOrigin.rotation,
+            matchOrientation = MatchOrientation.WorldSpaceUp
+        };
+
+        teleportationProvider.QueueTeleportRequest(request);
+
+        ballWasHit = false;
+    }
+
+    public GameObject teleportIndicator; // a ring/circle mesh
+
+    void Update()
+    {
+        if (ballWasHit && !teleportDone)
+        {
+            // Show indicator at future teleport position
+            Vector3 indicatorPos = transform.position
+                                 - playerOrigin.forward * teleportOffsetDistance;
+            indicatorPos.y = 0.01f; // just above ground
+
+            teleportIndicator.SetActive(true);
+            teleportIndicator.transform.position = indicatorPos;
+        }
+        else
+        {
+            teleportIndicator.SetActive(false);
+        }
+    }
+}
