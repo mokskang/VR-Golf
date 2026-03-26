@@ -1,8 +1,8 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
-public class HoleDetector : MonoBehaviour
+public class HoieDetector : MonoBehaviour
 {
     [Header("References")]
     public GolfBallController golfBall;
