@@ -1,19 +1,32 @@
 using System.Collections.Generic;
 using System.Xml.Linq;
-using UnityEditor.Experimental.GraphView;
+using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
-using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 public class TwoHandGrabInteractable : XRGrabInteractable
 {
-    [Header("Two Hand Settings")]
+    [Header("Attach Points")]
     public Transform primaryAttachPoint;
     public Transform secondaryAttachPoint;
 
+    [Header("Two Hand Settings")]
+    [Range(1f, 30f)]
+    public float rotationSmoothSpeed = 5f;
+
     private List<IXRSelectInteractor> _interactors = new();
+    private Rigidbody rb;
+    private Transform xrOrigin;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        rb = GetComponent<Rigidbody>();
+        xrOrigin = FindObjectOfType<XROrigin>().transform;
+        attachTransform = primaryAttachPoint;
+    }
 
     protected override void OnSelectEntered(SelectEnterEventArgs args)
     {
@@ -31,23 +44,34 @@ public class TwoHandGrabInteractable : XRGrabInteractable
     {
         base.ProcessInteractable(phase);
 
-        // Two hands held ¡ª rotate toward second hand
+        if (phase != XRInteractionUpdateOrder.UpdatePhase.Dynamic) return;
+
         if (_interactors.Count >= 2)
         {
             Transform primary = _interactors[0].GetAttachTransform(this);
             Transform secondary = _interactors[1].GetAttachTransform(this);
 
+            // Direction from primary to secondary hand
             Vector3 direction = secondary.position - primary.position;
+            if (direction.sqrMagnitude < 0.001f) return;
+            direction.Normalize();
 
-            if (direction != Vector3.zero)
-            {
-                transform.rotation = Quaternion.LookRotation(direction, primary.up);
-            }
+            // Use primaryAttachPoint's UP as reference
+            // This inherits Golf Club child rotation (0,180,0)
+            // so two hand matches one hand orientation
+            Vector3 upReference = primaryAttachPoint.up;
 
-            // Keep position locked to primary hand
-            transform.position = primary.position
-                - transform.TransformDirection(
-                    primaryAttachPoint.localPosition);
+            // Fallback if direction is parallel to up
+            if (Mathf.Abs(Vector3.Dot(direction, upReference)) > 0.85f)
+                upReference = primaryAttachPoint.forward;
+
+            Quaternion targetRotation = Quaternion.LookRotation(
+                direction, upReference);
+
+            rb.MoveRotation(Quaternion.Slerp(
+                rb.rotation,
+                targetRotation,
+                Time.deltaTime * rotationSmoothSpeed));
         }
     }
 }
