@@ -20,6 +20,10 @@ public class TwoHandGrabInteractable : XRGrabInteractable
     private Rigidbody rb;
     private Transform xrOrigin;
 
+    // Store initial grab offset
+    private Quaternion initialLocalRotation;
+    private Quaternion gripOffset;
+
     protected override void Awake()
     {
         base.Awake();
@@ -32,12 +36,27 @@ public class TwoHandGrabInteractable : XRGrabInteractable
     {
         base.OnSelectEntered(args);
         _interactors.Add(args.interactorObject);
+
+        // When first hand grabs, store the rotation offset
+        // between hand and club so it feels natural
+        if (_interactors.Count == 1)
+        {
+            Transform hand = args.interactorObject.GetAttachTransform(this);
+            gripOffset = Quaternion.Inverse(hand.rotation) * rb.rotation;
+        }
     }
 
     protected override void OnSelectExited(SelectExitEventArgs args)
     {
         base.OnSelectExited(args);
         _interactors.Remove(args.interactorObject);
+
+        // Recalculate grip offset for remaining hand
+        if (_interactors.Count == 1)
+        {
+            Transform hand = _interactors[0].GetAttachTransform(this);
+            gripOffset = Quaternion.Inverse(hand.rotation) * rb.rotation;
+        }
     }
 
     public override void ProcessInteractable(XRInteractionUpdateOrder.UpdatePhase phase)
@@ -46,27 +65,37 @@ public class TwoHandGrabInteractable : XRGrabInteractable
 
         if (phase != XRInteractionUpdateOrder.UpdatePhase.Dynamic) return;
 
-        if (_interactors.Count >= 2)
+        if (_interactors.Count == 1)
+        {
+            // Single hand — follow hand rotation with stored offset
+            Transform hand = _interactors[0].GetAttachTransform(this);
+            Quaternion targetRotation = hand.rotation * gripOffset;
+
+            rb.MoveRotation(Quaternion.Slerp(
+                rb.rotation,
+                targetRotation,
+                Time.deltaTime * rotationSmoothSpeed * 3f));
+        }
+        else if (_interactors.Count >= 2)
         {
             Transform primary = _interactors[0].GetAttachTransform(this);
             Transform secondary = _interactors[1].GetAttachTransform(this);
 
             // Direction from primary to secondary hand
             Vector3 direction = secondary.position - primary.position;
+
+            // Skip if hands too close
             if (direction.sqrMagnitude < 0.001f) return;
+
             direction.Normalize();
 
-            // Use primaryAttachPoint's UP as reference
-            // This inherits Golf Club child rotation (0,180,0)
-            // so two hand matches one hand orientation
-            Vector3 upReference = primaryAttachPoint.up;
+            // Pick stable up vector — avoid gimbal lock
+            // Use primary hand's up, fallback to world up
+            Vector3 upVector = primary.up;
+            if (Mathf.Abs(Vector3.Dot(direction, upVector)) > 0.85f)
+                upVector = primary.forward; // fallback if direction too parallel to up
 
-            // Fallback if direction is parallel to up
-            if (Mathf.Abs(Vector3.Dot(direction, upReference)) > 0.85f)
-                upReference = primaryAttachPoint.forward;
-
-            Quaternion targetRotation = Quaternion.LookRotation(
-                direction, upReference);
+            Quaternion targetRotation = Quaternion.LookRotation(direction, upVector);
 
             rb.MoveRotation(Quaternion.Slerp(
                 rb.rotation,
