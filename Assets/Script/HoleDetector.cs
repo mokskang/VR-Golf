@@ -24,10 +24,7 @@ public class HoleDetector : MonoBehaviour
             GameManager.instance.AddScore();
         }
 
-        if(holeParticle)
-        {
-            holeParticle.Play();
-        }
+        
         
     }
 
@@ -50,6 +47,11 @@ public class HoleDetector : MonoBehaviour
             transform.position.y - 0.05f,   // 略微下沉
             transform.position.z
         );
+
+        if (holeParticle != null)
+        {
+            holeParticle.Play();
+        }
 
         Debug.Log("Hole complete!");
         // 之后可以在这里调用 GameManager.HoleComplete() 等
