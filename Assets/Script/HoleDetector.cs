@@ -5,6 +5,9 @@ public class HoleDetector : MonoBehaviour
     [Header("Settings")]
     public float ballStopDelay = 0.5f;  // 进洞后多久停止球
 
+    [Header("Particle Effect")]
+    public ParticleSystem holeParticle;
+
     private bool hasScored = false;
 
     private void OnTriggerEnter(Collider other)
@@ -21,6 +24,10 @@ public class HoleDetector : MonoBehaviour
             GameManager.instance.AddScore();
         }
 
+        if(holeParticle)
+        {
+            holeParticle.Play();
+        }
         
     }
 
