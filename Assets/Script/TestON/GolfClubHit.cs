@@ -1,64 +1,106 @@
 ﻿using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class GolfClubHit : MonoBehaviour
 {
-    public GolfBallController golfBall;
+    //public GolfBallController golfBall;
     public float minHitVelocity = 1.5f;
 
     [Header("Hit Settings")]
-    public float hitForceMultiplier = 1.5f;   // 力度倍率，调整手感
-    public float loftAngle = 35f;              // 杆面倾斜角度（度数）
-    // 铁杆一般 25-45 度，推杆接近 0，木杆 10-15
+    public float hitForceMultiplier = 1.5f;
+    public float loftAngle = 35f;
 
     private Rigidbody clubRb;
-    private bool hasHit = false;  // 防止一次挥杆多次触发
+    private bool hasHit = false;
 
     void Start()
     {
         clubRb = GetComponentInParent<Rigidbody>();
     }
 
-    void OnCollisionEnter(Collision collision)
+    void Update()
     {
         if (hasHit) return;
 
-        if (collision.gameObject.CompareTag("GolfBall"))
-        {
-            float hitSpeed = clubRb.linearVelocity.magnitude;
+        float clubSpeed = clubRb.linearVelocity.magnitude;
+        if (clubSpeed < minHitVelocity) return;
 
-            if (hitSpeed >= minHitVelocity)
+        Collider[] hits = Physics.OverlapSphere(transform.position, 0.15f);
+
+        foreach (Collider hit in hits)
+        {
+            // 排除自己
+            if (hit.transform == transform) continue;
+            if (hit.transform.IsChildOf(transform.parent)) continue;
+            if (hit.gameObject.name == "Terrain") continue;      // 排除 Terrain
+            if (hit.CompareTag("Player")) continue;               // 排除 XR Origin
+
+            Debug.Log($"Hit object: {hit.gameObject.name}, Tag: {hit.tag}");
+
+            if (hit.CompareTag("GolfBall"))
             {
                 hasHit = true;
-                Debug.Log($"Ball hit! Club speed: {hitSpeed}");
 
-                Rigidbody ballRb = collision.gameObject.GetComponent<Rigidbody>();
-                HitBall(ballRb, hitSpeed);
-                golfBall.OnBallHit();
+                Rigidbody ballRb = hit.GetComponent<Rigidbody>();
+                XRGrabInteractable grabInteractable =
+                    hit.GetComponent<XRGrabInteractable>();
 
-                // 短暂延迟后重置，防止同一次挥杆重复触发
+                DetachFromSocket(grabInteractable);
+                StartCoroutine(HitAfterDetach(ballRb, clubSpeed));
                 Invoke(nameof(ResetHit), 0.5f);
+                break;
             }
         }
     }
 
+    private System.Collections.IEnumerator HitAfterDetach(
+        Rigidbody ballRb, float hitSpeed)
+    {
+        yield return null;
+
+        // 恢复物理
+        ballRb.isKinematic = false;
+        ballRb.useGravity = true;
+
+        HitBall(ballRb, hitSpeed);
+
+        // 直接从球身上获取 GolfBallController，不依赖手动拖入的引用
+        GolfBallController controller = ballRb.GetComponent<GolfBallController>();
+        if (controller != null)
+        {
+            Debug.Log("Calling OnBallHit on ball");
+            controller.OnBallHit();
+        }
+        else
+        {
+            Debug.Log("GolfBallController not found on ball!");
+        }
+    }
+
+    private void DetachFromSocket(XRGrabInteractable grabInteractable)
+    {
+        if (grabInteractable == null) return;
+        if (!grabInteractable.isSelected) return;
+
+        grabInteractable.interactionManager.SelectExit(
+            grabInteractable.firstInteractorSelecting,
+            grabInteractable
+        );
+    }
+
     void HitBall(Rigidbody ballRb, float hitSpeed)
     {
-        // 1. 获取球杆的水平运动方向（忽略竖直分量）
         Vector3 clubVelocity = clubRb.linearVelocity;
         Vector3 hitDirection = clubVelocity.normalized;
         hitDirection.y = 0;
         hitDirection.Normalize();
 
-        // 2. 根据 loft angle 把方向"抬高"
-        //    绕一个水平轴旋转，让方向朝上倾斜
         Vector3 rightAxis = Vector3.Cross(Vector3.up, hitDirection);
-        Vector3 loftedDirection = Quaternion.AngleAxis(-loftAngle, rightAxis)
-                                 * hitDirection;
+        Vector3 loftedDirection = Quaternion.AngleAxis(-loftAngle, rightAxis) * hitDirection;
 
-        // 3. 计算最终力度并施加
         float forceMagnitude = hitSpeed * hitForceMultiplier;
 
-        // 先清除球当前的速度，确保干净的起飞
         ballRb.linearVelocity = Vector3.zero;
         ballRb.angularVelocity = Vector3.zero;
 
@@ -71,4 +113,11 @@ public class GolfClubHit : MonoBehaviour
     {
         hasHit = false;
     }
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, 0.15f);
+    }
+
 }

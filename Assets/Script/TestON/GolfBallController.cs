@@ -18,6 +18,8 @@ public class GolfBallController : MonoBehaviour
     private bool ballWasHit = false;
     private bool teleportDone = false;
 
+    public event System.Action OnBallHitEvent;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -28,6 +30,7 @@ public class GolfBallController : MonoBehaviour
     {
         ballWasHit = true;
         teleportDone = false;
+        OnBallHitEvent?.Invoke();
         StartCoroutine(WaitAndCheckStop());
     }
 

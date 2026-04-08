@@ -9,7 +9,9 @@ public class HoleDetector : MonoBehaviour
     public ParticleSystem holeParticle;
 
     private bool hasScored = false;
+    public event System.Action OnBallInHole;
 
+    
     private void OnTriggerEnter(Collider other)
     {
         // 确认是高尔夫球进入
@@ -22,6 +24,7 @@ public class HoleDetector : MonoBehaviour
             Debug.Log("Ball entered hole trigger");
             StartCoroutine(BallInHole(other.gameObject));
             GameManager.instance.AddScore();
+            OnBallInHole.Invoke();
         }
 
         
