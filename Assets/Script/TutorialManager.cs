@@ -35,7 +35,16 @@ public class TutorialManager : MonoBehaviour
     {
         // 订阅事件
         golfBall.OnBallHitEvent += OnBallHit;
-        holeDetector.OnBallInHole += OnBallInHole;
+
+        if (holeDetector != null)
+        {
+            holeDetector.OnBallInHole += OnBallInHole;
+            Debug.Log("HoleDetector subscribed successfully");
+        }
+        else
+        {
+            Debug.Log("holeDetector is NULL!");
+        }
 
         // 订阅球杆抓取事件
         golfClubInteractable.selectEntered.AddListener(OnClubGrabbed);
@@ -103,6 +112,7 @@ public class TutorialManager : MonoBehaviour
     // 侦测球进洞
     private void OnBallInHole()
     {
+        Debug.Log($"OnBallInHole called! Current step: {currentStep}");
         if (currentStep == 3)   // Step 4：进洞
         {
             Debug.Log("Ball in hole detected!");

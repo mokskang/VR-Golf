@@ -14,20 +14,28 @@ public class HoleDetector : MonoBehaviour
     
     private void OnTriggerEnter(Collider other)
     {
+        Debug.Log($"HoleDetector triggered by: {other.gameObject.name}, Tag: {other.tag}");
+
         // 确认是高尔夫球进入
         if (other.CompareTag("GolfBall"))
         {
+            Debug.Log($"hasScored: {hasScored}");
+
             if (hasScored)
                 return;
 
             hasScored = true;
-            Debug.Log("Ball entered hole trigger");
             StartCoroutine(BallInHole(other.gameObject));
-            GameManager.instance.AddScore();
-            OnBallInHole.Invoke();
+
+            // 先 Invoke，再 AddScore
+            Debug.Log("About to invoke OnBallInHole");
+            OnBallInHole?.Invoke();
+            Debug.Log("Invoked!");
+
+            if (GameManager.instance != null)
+                GameManager.instance.AddScore();
         }
 
-        
         
     }
 

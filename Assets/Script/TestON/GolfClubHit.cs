@@ -5,10 +5,10 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 public class GolfClubHit : MonoBehaviour
 {
     //public GolfBallController golfBall;
-    public float minHitVelocity = 1.5f;
+    public float minHitVelocity = 3.0f;
 
     [Header("Hit Settings")]
-    public float hitForceMultiplier = 1.5f;
+    public float hitForceMultiplier = 0.5f;
     public float loftAngle = 35f;
 
     private Rigidbody clubRb;
