@@ -12,7 +12,7 @@ public class GolfBallController : MonoBehaviour
     [Header("Settings")]
     public float stopVelocityThreshold = 0.5f;  // ball is "stopped" below this speed
     public float checkDelay = 1.5f;               // wait before checking if stopped
-    public float teleportOffsetDistance = 1.2f;   // how far behind ball player stands
+    public float teleportOffsetDistance = 0.5f;   // how far behind ball player stands
 
     private Rigidbody rb;
     private bool ballWasHit = false;
