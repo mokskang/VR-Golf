@@ -39,7 +39,7 @@ public class TutorialManager : MonoBehaviour
         if (holeDetector != null)
         {
             holeDetector.OnBallInHole += OnBallInHole;
-            Debug.Log("HoleDetector subscribed successfully");
+      
         }
         else
         {
@@ -65,7 +65,7 @@ public class TutorialManager : MonoBehaviour
         bool showButton = (step == 0 || step == messages.Length - 1);
         nextButton.gameObject.SetActive(showButton);
 
-        Debug.Log($"Tutorial step {step}");
+       
     }
 
     // Continue 按钮调用
@@ -91,7 +91,7 @@ public class TutorialManager : MonoBehaviour
     {
         if(currentStep == 1)
         {
-            Debug.Log("Club grabbed");
+            
             Invoke(nameof(NextStep), 1f);
         }
     }
@@ -99,10 +99,10 @@ public class TutorialManager : MonoBehaviour
     // 侦测球被击中
     private void OnBallHit()
     {
-        Debug.Log($"OnBallHit called! Current step: {currentStep}");
+        
         if (currentStep == 2)   // Step 3：击球
         {
-            Debug.Log("Ball hit detected!");
+            
             Invoke(nameof(NextStep), 1.5f);     // 等1.5秒再跳下一步
         }
 
@@ -112,10 +112,10 @@ public class TutorialManager : MonoBehaviour
     // 侦测球进洞
     private void OnBallInHole()
     {
-        Debug.Log($"OnBallInHole called! Current step: {currentStep}");
+        
         if (currentStep == 3)   // Step 4：进洞
         {
-            Debug.Log("Ball in hole detected!");
+            
             Invoke(nameof(NextStep), 1.5f);
         }
     }
