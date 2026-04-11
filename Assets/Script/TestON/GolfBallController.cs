@@ -10,7 +10,7 @@ public class GolfBallController : MonoBehaviour
     public Transform playerOrigin; // XR Origin (VR)
 
     [Header("Settings")]
-    public float stopVelocityThreshold = 0.5f;  // ball is "stopped" below this speed
+    public float stopVelocityThreshold = 0.05f;  // ball is "stopped" below this speed
     public float checkDelay = 1.5f;               // wait before checking if stopped
     public float teleportOffsetDistance = 0.5f;   // how far behind ball player stands
 
@@ -37,22 +37,15 @@ public class GolfBallController : MonoBehaviour
     IEnumerator WaitAndCheckStop()
     {
         // Wait a moment so ball actually starts moving first
-
-        Debug.Log("WaitAndCheckStop started");
         yield return new WaitForSeconds(checkDelay);
-
-        float maxWaitTime = 5f;    // 最多等5秒
-        float elapsed = 0f;
 
         // Keep checking until ball stops
         while (rb.linearVelocity.magnitude > stopVelocityThreshold)
         {
-            Debug.Log($"Ball still moving: {rb.linearVelocity.magnitude}");
             yield return new WaitForSeconds(0.3f);
         }
 
         // Ball has stopped!
-        Debug.Log("Ball stopped, attempting teleport");
         if (!teleportDone)
         {
             teleportDone = true;
@@ -62,9 +55,6 @@ public class GolfBallController : MonoBehaviour
 
     void TeleportPlayerToBall()
     {
-        Debug.Log($"Player position: {playerOrigin.position}");
-        Debug.Log($"Ball position: {transform.position}");
-
         // Calculate position behind the ball facing the hole direction
         Vector3 playerForward = playerOrigin.forward;
         Vector3 teleportPosition = transform.position
@@ -72,7 +62,6 @@ public class GolfBallController : MonoBehaviour
 
         // Keep on ground level
         teleportPosition.y = playerOrigin.position.y;
-        Debug.Log($"Teleporting to: {teleportPosition}");
 
         // Perform teleport
         TeleportRequest request = new TeleportRequest()
@@ -82,8 +71,8 @@ public class GolfBallController : MonoBehaviour
             matchOrientation = MatchOrientation.WorldSpaceUp
         };
 
-        bool result = teleportationProvider.QueueTeleportRequest(request);
-        Debug.Log($"Teleport queued:{result}");
+        teleportationProvider.QueueTeleportRequest(request);
+
         ballWasHit = false;
     }
 
