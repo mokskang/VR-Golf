@@ -28,6 +28,7 @@ public class GolfClubHit : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
         previousPosition = transform.position;
         
+
     }
 
     void Update()
@@ -110,7 +111,6 @@ public class GolfClubHit : MonoBehaviour
         if (audioSource != null && hitSound != null)
             audioSource.PlayOneShot(hitSound);
 
-        // ★ 用传入的击球瞬间速度，不再重新读取
         Vector3 hitDirection = hitVelocity.normalized;
         hitDirection.y = 0;
         hitDirection.Normalize();
