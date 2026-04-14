@@ -28,6 +28,7 @@ public class GolfBallController : MonoBehaviour
     // Call this when ball is hit
     public void OnBallHit()
     {
+        
         ballWasHit = true;
         teleportDone = false;
         OnBallHitEvent?.Invoke();
@@ -37,6 +38,7 @@ public class GolfBallController : MonoBehaviour
     IEnumerator WaitAndCheckStop()
     {
         // Wait a moment so ball actually starts moving first
+        
         yield return new WaitForSeconds(checkDelay);
 
         float maxWaitTime = 5f;    // 最多等5秒
@@ -45,10 +47,12 @@ public class GolfBallController : MonoBehaviour
         // Keep checking until ball stops
         while (rb.linearVelocity.magnitude > stopVelocityThreshold)
         {
+            
             yield return new WaitForSeconds(0.3f);
         }
 
         // Ball has stopped!
+       
         if (!teleportDone)
         {
             teleportDone = true;
@@ -86,13 +90,16 @@ public class GolfBallController : MonoBehaviour
     {
         if (ballWasHit && !teleportDone)
         {
+            
             // Show indicator at future teleport position
             Vector3 indicatorPos = transform.position
                                  - playerOrigin.forward * teleportOffsetDistance;
-            indicatorPos.y = 0.01f; // just above ground
+            indicatorPos.y = transform.position.y + 0.001f; // just above ground
 
             teleportIndicator.SetActive(true);
             teleportIndicator.transform.position = indicatorPos;
+
+            
         }
         else
         {
