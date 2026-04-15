@@ -40,7 +40,7 @@ public class GolfClubHit : MonoBehaviour
             if (hit.gameObject.name == "Terrain") continue;      // 排除 Terrain
             if (hit.CompareTag("Player")) continue;               // 排除 XR Origin
 
-            Debug.Log($"Hit object: {hit.gameObject.name}, Tag: {hit.tag}");
+            
 
             if (hit.CompareTag("GolfBall"))
             {
@@ -73,7 +73,6 @@ public class GolfClubHit : MonoBehaviour
         GolfBallController controller = ballRb.GetComponent<GolfBallController>();
         if (controller != null)
         {
-            Debug.Log("Calling OnBallHit on ball");
             controller.OnBallHit();
         }
         else
@@ -113,7 +112,7 @@ public class GolfClubHit : MonoBehaviour
 
         ballRb.AddForce(loftedDirection * forceMagnitude, ForceMode.Impulse);
 
-        Debug.Log($"Hit direction: {loftedDirection}, Force: {forceMagnitude}");
+        
     }
 
     void ResetHit()

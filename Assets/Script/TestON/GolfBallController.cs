@@ -94,9 +94,8 @@ public class GolfBallController : MonoBehaviour
         if (ballWasHit && !teleportDone)
         {
             // Show indicator at future teleport position
-            Vector3 indicatorPos = transform.position
-                                 - playerOrigin.forward * teleportOffsetDistance;
-            indicatorPos.y = 0.01f; // just above ground
+            Vector3 indicatorPos = transform.position - playerOrigin.forward * teleportOffsetDistance;
+            indicatorPos.y = transform.position.y + 0.01f; // just above ground
 
             teleportIndicator.SetActive(true);
             teleportIndicator.transform.position = indicatorPos;

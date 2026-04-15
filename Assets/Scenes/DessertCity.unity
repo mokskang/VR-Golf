@@ -40972,7 +40972,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: TeleportIndicator
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 2357554283887992534, guid: 2dad12d3cedae21468661f9d42f523a5, type: 3}
+      propertyPath: m_Layer
+      value: 2
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 6388676006321909983, guid: 2dad12d3cedae21468661f9d42f523a5, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -41696,7 +41701,6 @@ SceneRoots:
   - {fileID: 2921486399254911826}
   - {fileID: 5574753611477172506}
   - {fileID: 1084193356}
-  - {fileID: 933735618}
   - {fileID: 1024446393313177255}
   - {fileID: 171218995}
   - {fileID: 8144594936343231234}
@@ -41705,4 +41709,5 @@ SceneRoots:
   - {fileID: 282388258}
   - {fileID: 277337839}
   - {fileID: 5176875034797318554}
+  - {fileID: 933735618}
   - {fileID: 216933017}
