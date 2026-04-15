@@ -38,7 +38,7 @@ public class GolfBallController : MonoBehaviour
     {
         // Wait a moment so ball actually starts moving first
 
-        Debug.Log("WaitAndCheckStop started");
+      
         yield return new WaitForSeconds(checkDelay);
 
         float maxWaitTime = 5f;    // 最多等5秒
@@ -47,12 +47,12 @@ public class GolfBallController : MonoBehaviour
         // Keep checking until ball stops
         while (rb.linearVelocity.magnitude > stopVelocityThreshold)
         {
-            Debug.Log($"Ball still moving: {rb.linearVelocity.magnitude}");
+            
             yield return new WaitForSeconds(0.3f);
         }
 
         // Ball has stopped!
-        Debug.Log("Ball stopped, attempting teleport");
+       
         if (!teleportDone)
         {
             teleportDone = true;
@@ -62,8 +62,7 @@ public class GolfBallController : MonoBehaviour
 
     void TeleportPlayerToBall()
     {
-        Debug.Log($"Player position: {playerOrigin.position}");
-        Debug.Log($"Ball position: {transform.position}");
+       
 
         // Calculate position behind the ball facing the hole direction
         Vector3 playerForward = playerOrigin.forward;
@@ -72,7 +71,7 @@ public class GolfBallController : MonoBehaviour
 
         // Keep on ground level
         teleportPosition.y = playerOrigin.position.y;
-        Debug.Log($"Teleporting to: {teleportPosition}");
+       
 
         // Perform teleport
         TeleportRequest request = new TeleportRequest()

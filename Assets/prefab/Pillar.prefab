@@ -26,7 +26,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 734665055c8ded047a82695c8e3f8562, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.92387956
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 734665055c8ded047a82695c8e3f8562, type: 3}
       propertyPath: m_LocalRotation.x
@@ -34,7 +34,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 734665055c8ded047a82695c8e3f8562, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: 0.38268343
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 734665055c8ded047a82695c8e3f8562, type: 3}
       propertyPath: m_LocalRotation.z
@@ -46,7 +46,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 734665055c8ded047a82695c8e3f8562, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 45
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 734665055c8ded047a82695c8e3f8562, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -59,5 +59,36 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 734665055c8ded047a82695c8e3f8562, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3128019060836665014}
   m_SourcePrefab: {fileID: 100100000, guid: 734665055c8ded047a82695c8e3f8562, type: 3}
+--- !u!1 &2979391589476409534 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 734665055c8ded047a82695c8e3f8562, type: 3}
+  m_PrefabInstance: {fileID: 2709342940069240303}
+  m_PrefabAsset: {fileID: 0}
+--- !u!136 &3128019060836665014
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2979391589476409534}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.19138321
+  m_Height: 1.2563465
+  m_Direction: 1
+  m_Center: {x: -0.0013294517, y: 0.00011984508, z: 0.001598537}
