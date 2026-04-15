@@ -18,6 +18,8 @@ public class GolfBallController : MonoBehaviour
     private bool ballWasHit = false;
     private bool teleportDone = false;
 
+    private Coroutine stopCheckCoroutine; //stop checking teleport to ball
+
     public event System.Action OnBallHitEvent;
 
     void Start()
@@ -31,7 +33,7 @@ public class GolfBallController : MonoBehaviour
         ballWasHit = true;
         teleportDone = false;
         OnBallHitEvent?.Invoke();
-        StartCoroutine(WaitAndCheckStop());
+        stopCheckCoroutine = StartCoroutine(WaitAndCheckStop());
     }
 
     IEnumerator WaitAndCheckStop()
@@ -84,6 +86,15 @@ public class GolfBallController : MonoBehaviour
         bool result = teleportationProvider.QueueTeleportRequest(request);
         Debug.Log($"Teleport queued:{result}");
         ballWasHit = false;
+    }
+
+    public void CancelTeleport()
+    {
+        if (stopCheckCoroutine != null)
+            StopCoroutine(stopCheckCoroutine);
+
+        ballWasHit = false;
+        teleportDone = true;
     }
 
     public GameObject teleportIndicator; // a ring/circle mesh
