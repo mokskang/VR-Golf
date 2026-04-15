@@ -11,6 +11,10 @@ public class GolfClubHit : MonoBehaviour
     public float hitForceMultiplier = 0.5f;
     public float loftAngle = 35f;
 
+    [Header("Audio")]
+    public AudioClip hitSound;
+    public AudioSource audioSource;
+
     private Rigidbody clubRb;
     private bool hasHit = false;
 
@@ -91,6 +95,9 @@ public class GolfClubHit : MonoBehaviour
 
     void HitBall(Rigidbody ballRb, float hitSpeed)
     {
+        if (audioSource != null && hitSound != null)
+            audioSource.PlayOneShot(hitSound);
+
         Vector3 clubVelocity = clubRb.linearVelocity;
         Vector3 hitDirection = clubVelocity.normalized;
         hitDirection.y = 0;
