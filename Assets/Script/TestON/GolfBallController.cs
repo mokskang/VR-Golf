@@ -16,6 +16,7 @@ public class GolfBallController : MonoBehaviour
 
     private Rigidbody rb;
     private bool ballWasHit = false;
+    public bool BallWasHit => ballWasHit;
     private bool teleportDone = false;
 
     private Coroutine stopCheckCoroutine; //stop checking teleport to ball

@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class OutOfBounds : MonoBehaviour
 {
@@ -15,16 +16,26 @@ public class OutOfBounds : MonoBehaviour
         // 球离开了边界区域
         if (!other.CompareTag("GolfBall")) return;
 
+        // ★ 检查球是否正在被玩家抓着
+        XRGrabInteractable grab = other.GetComponent<XRGrabInteractable>();
+        if (grab != null && grab.isSelected)
+        {
+            Debug.Log("Ball is being held, skip respawn");
+            return;
+        }
+
+        // ★ 只有球被击打过才触发出界
+        GolfBallController controller = other.GetComponent<GolfBallController>();
+        if (controller == null || !controller.BallWasHit)
+        {
+            Debug.Log("Ball not hit by club, skip respawn");
+            return;
+        }
+
         Debug.Log("Ball out of bounds!");
 
         Rigidbody ballRb = other.GetComponent<Rigidbody>();
-        GolfBallController controller = other.GetComponent<GolfBallController>();
-
-        if (controller != null)
-        {
-            // ★ 先取消传送逻辑
-            controller.CancelTeleport();
-        }
+        controller.CancelTeleport();
 
         StartCoroutine(RespawnBall(other.gameObject, ballRb));
     }
