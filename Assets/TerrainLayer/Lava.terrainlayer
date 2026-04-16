@@ -7,8 +7,8 @@ TerrainLayer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Lava
-  m_DiffuseTexture: {fileID: 2800000, guid: a4b7501a6b8e7724d80c7b2b81553271, type: 3}
-  m_NormalMapTexture: {fileID: 2800000, guid: e0144d5089507fd4797d4e410603e721, type: 3}
+  m_DiffuseTexture: {fileID: 2800000, guid: 2143ccc1936ab5e4e965f8f19fd565bd, type: 3}
+  m_NormalMapTexture: {fileID: 2800000, guid: a4c40b4fad6a45e469c4e326bf547083, type: 3}
   m_MaskMapTexture: {fileID: 0}
   m_TileSize: {x: 11, y: 11}
   m_TileOffset: {x: 0, y: 0}
