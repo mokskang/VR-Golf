@@ -8,17 +8,17 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Rope
-    second: {fileID: 2100000, guid: bc01462d9ceb4b5479055c98efae9e5d, type: 2}
+    second: {fileID: 2100000, guid: f5db1cc2dacc0e84c88de07a7a7ab794, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Stone
-    second: {fileID: 2100000, guid: 6991286450c109a4191ac23f235ac0bb, type: 2}
+    second: {fileID: 2100000, guid: 5bf6e8303775bcc46a00de56dce27511, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Wood
-    second: {fileID: 2100000, guid: 4869c11bd1d64b84baa43eedeeb01661, type: 2}
+    second: {fileID: 2100000, guid: 9f9b7824358711349ae5fbc318f4a144, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

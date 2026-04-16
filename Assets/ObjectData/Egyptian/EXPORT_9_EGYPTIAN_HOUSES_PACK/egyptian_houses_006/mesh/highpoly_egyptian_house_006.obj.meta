@@ -8,12 +8,12 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Stone
-    second: {fileID: 2100000, guid: 49787c3d1e0cd5f4c86c07d610bea11c, type: 2}
+    second: {fileID: 2100000, guid: 1cc3e4334620a7a40aefd7a369f6031d, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Wood
-    second: {fileID: 2100000, guid: 68064f94876f8b14c84c0fd79fafa490, type: 2}
+    second: {fileID: 2100000, guid: 54e004f69daa1f640b9e871997ce28ad, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
