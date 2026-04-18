@@ -69,8 +69,7 @@ public class GolfBallController : MonoBehaviour
 
         // Calculate position behind the ball facing the hole direction
         Vector3 playerForward = playerOrigin.forward;
-        Vector3 teleportPosition = transform.position
-                                 - playerForward * teleportOffsetDistance;
+        Vector3 teleportPosition = transform.position - playerForward * teleportOffsetDistance;
 
         // Keep on ground level
         teleportPosition.y = playerOrigin.position.y;
@@ -85,6 +84,11 @@ public class GolfBallController : MonoBehaviour
         };
 
         bool result = teleportationProvider.QueueTeleportRequest(request);
+        // ★ 传送后禁用击球 0.5 秒
+        GolfClubHit clubHit = FindFirstObjectByType<GolfClubHit>();
+        if (clubHit != null)
+            clubHit.DisableHitTemporarily(0.5f);
+
         Debug.Log($"Teleport queued:{result}");
         ballWasHit = false;
     }

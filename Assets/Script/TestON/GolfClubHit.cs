@@ -18,6 +18,8 @@ public class GolfClubHit : MonoBehaviour
     private Rigidbody clubRb;
     private bool hasHit = false;
 
+    private bool hitDisabled = false;
+
     void Start()
     {
         clubRb = GetComponentInParent<Rigidbody>();
@@ -25,7 +27,7 @@ public class GolfClubHit : MonoBehaviour
 
     void Update()
     {
-        if (hasHit) return;
+        if (hasHit || hitDisabled) return;
 
         float clubSpeed = clubRb.linearVelocity.magnitude;
         if (clubSpeed < minHitVelocity) return;
@@ -39,8 +41,6 @@ public class GolfClubHit : MonoBehaviour
             if (hit.transform.IsChildOf(transform.parent)) continue;
             if (hit.gameObject.name == "Terrain") continue;      // 排除 Terrain
             if (hit.CompareTag("Player")) continue;               // 排除 XR Origin
-
-            
 
             if (hit.CompareTag("GolfBall"))
             {
@@ -118,6 +118,17 @@ public class GolfClubHit : MonoBehaviour
     void ResetHit()
     {
         hasHit = false;
+    }
+
+    public void DisableHitTemporarily(float duration = 0.5f)
+    {
+        hitDisabled = true;
+        Invoke(nameof(EnableHit), duration);
+    }
+
+    private void EnableHit()
+    {
+        hitDisabled = false;
     }
 
     void OnDrawGizmosSelected()

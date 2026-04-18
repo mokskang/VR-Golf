@@ -19,16 +19,20 @@ public class TutorialManager : MonoBehaviour
 
     [Header("Ball Indicator")]
     public GameObject ballArrow;        // 拖入箭头物体
-    public GameObject ballRing;         // 拖入圈物体
-    public float arrowHeight = 1.5f;    // 箭头在球上方多高
+    public float arrowHeight = 1.0f;    // 箭头在球上方多高
     public float bobSpeed = 2f;         // 上下浮动速度
     public float bobAmount = 0.2f;      // 上下浮动幅度
-    public float ringRotateSpeed = 90f; // 圈旋转速度
 
     [Header("Indicator Targets")]
     public Transform clubTarget;       // 拖入球杆
     public Transform ballTarget;       // 拖入球
     public Transform holeTarget;       // 拖入洞口
+
+    [Header("Canvas Follow")]
+    public FollowCamera canvasFollow;        // 拖入 Canvas 上的 FollowCamera
+
+    [Header("Grab Control")]
+    public XRGrabInteractable ballGrab;      // 拖入球的 XRGrabInteractable
 
     private Transform currentTarget;   // 当前指示的目标
 
@@ -53,11 +57,6 @@ public class TutorialManager : MonoBehaviour
         if (holeDetector != null)
         {
             holeDetector.OnBallInHole += OnBallInHole;
-            Debug.Log("HoleDetector subscribed successfully");
-        }
-        else
-        {
-            Debug.Log("holeDetector is NULL!");
         }
 
         // 订阅球杆抓取事件
@@ -65,7 +64,10 @@ public class TutorialManager : MonoBehaviour
 
         // 隐藏指示器
         if (ballArrow != null) ballArrow.SetActive(false);
-        if (ballRing != null) ballRing.SetActive(false);
+
+        //Step 0 禁止抓取
+        golfClubInteractable.enabled = false;
+        if (ballGrab != null) ballGrab.enabled = false;
 
         ShowStep(0);
     }
@@ -76,7 +78,7 @@ public class TutorialManager : MonoBehaviour
         if (showIndicator && currentTarget != null)
         {
             ballArrow.SetActive(true);
-            ballRing.SetActive(true);
+           
 
             // 箭头跟随球，上下浮动
             float bob = Mathf.Sin(Time.time * bobSpeed) * bobAmount;
@@ -85,16 +87,14 @@ public class TutorialManager : MonoBehaviour
             // 箭头始终朝下
             ballArrow.transform.rotation = Quaternion.identity;
 
-            // 圈跟随球的位置，略高于地面
-            ballRing.transform.position = currentTarget.transform.position + Vector3.up * 0.05f;
+            
 
-            // 圈持续旋转
-            ballRing.transform.Rotate(Vector3.up, ringRotateSpeed * Time.deltaTime);
+           
         }
         else
         {
             if (ballArrow != null) ballArrow.SetActive(false);
-            if (ballRing != null) ballRing.SetActive(false);
+            
         }
     }
 
@@ -114,21 +114,50 @@ public class TutorialManager : MonoBehaviour
         // ★ 根据步骤切换指示目标
         switch (step)
         {
+            case 0:
+                currentTarget = null;
+                showIndicator = false;
+                canvasFollow.sideOffset = 0f;           // 居中
+                golfClubInteractable.enabled = false;   // 不能拿
+                canvasFollow.followDistance = 1f;
+                if (ballGrab != null) ballGrab.enabled = false;
+                break;
             case 1:
                 currentTarget = clubTarget;
                 showIndicator = true;
+                ballArrow.transform.localScale = new Vector3(0.1f, 0.3f, 0.1f);  // 正常大小
+                arrowHeight = 1.5f;
+                canvasFollow.sideOffset = 0.4f;
+                canvasFollow.followDistance = 1.5f;
+                canvasFollow.heightOffset = 0.4f;
+                golfClubInteractable.enabled = true;    // ★ 可以拿球杆了
+                if (ballGrab != null) ballGrab.enabled = false;  // 球还不能拿
                 break;
             case 2:
                 currentTarget = ballTarget;
                 showIndicator = true;
+                ballArrow.transform.localScale = new Vector3(0.1f, 0.3f, 0.1f);
+                arrowHeight = 1.5f;
+                canvasFollow.sideOffset = -0.4f;
+                canvasFollow.heightOffset = 0.4f;
+                canvasFollow.followDistance = 1.5f;
+                if (ballGrab != null) ballGrab.enabled = true;   // 球也能拿了
                 break;
             case 3:
                 currentTarget = holeTarget;
                 showIndicator = true;
+                canvasFollow.followDistance = 1.5f;
+                canvasFollow.sideOffset = -0.4f;
+                canvasFollow.heightOffset = 0.4f;
+                ballArrow.transform.localScale = new Vector3(0.6f, 1.3f, 0.6f);  
+                arrowHeight = 5f;  // ★ 提高位置，避免被光柱挡住
                 break;
             default:
                 currentTarget = null;
                 showIndicator = false;
+                canvasFollow.followDistance = 1f;
+                canvasFollow.heightOffset = 0f;
+                canvasFollow.sideOffset = 0f;
                 break;
         }
 
