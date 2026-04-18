@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 5365547295197703968}
   - component: {fileID: 235059562923167223}
   - component: {fileID: 4630266458278053404}
+  - component: {fileID: 1158216180926051225}
   m_Layer: 0
   m_Name: Golf
   m_TagString: GolfBall
@@ -157,9 +158,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GolfBallController
   teleportationProvider: {fileID: 0}
   playerOrigin: {fileID: 0}
-  stopVelocityThreshold: 0.05
+  stopVelocityThreshold: 0.1
   checkDelay: 1.5
-  teleportOffsetDistance: 1.2
+  teleportOffsetDistance: 0.5
   teleportIndicator: {fileID: 0}
 --- !u!114 &4630266458278053404
 MonoBehaviour:
@@ -290,3 +291,19 @@ MonoBehaviour:
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
+--- !u!114 &1158216180926051225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8266838202526851526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41ea0327528ad01479077c809cbef4e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfBounds
+  respawnDelay: 0.5
+  spawnDistanceInFront: 1.5
+  spawnHeight: 0.5
+  playerOrigin: {fileID: 0}

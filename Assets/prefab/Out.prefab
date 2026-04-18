@@ -12,10 +12,9 @@ GameObject:
   - component: {fileID: 6461268673694363340}
   - component: {fileID: 1143459819746186558}
   - component: {fileID: 5980957101131377513}
-  - component: {fileID: 8790668304857980571}
   m_Layer: 0
   m_Name: Out
-  m_TagString: Untagged
+  m_TagString: OutOfBounds
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -113,19 +112,3 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &8790668304857980571
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5817487409416761907}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41ea0327528ad01479077c809cbef4e3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OutOfBounds
-  respawnDelay: 1
-  spawnDistanceInFront: 1.5
-  spawnHeight: 0.3
-  playerOrigin: {fileID: 0}

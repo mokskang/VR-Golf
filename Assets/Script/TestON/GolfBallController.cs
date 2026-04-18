@@ -5,6 +5,9 @@ using UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation;
 
 public class GolfBallController : MonoBehaviour
 {
+    [Header("Ground Detection")]
+    public LayerMask groundLayer;
+
     [Header("References")]
     public TeleportationProvider teleportationProvider;
     public Transform playerOrigin; // XR Origin (VR)
@@ -65,15 +68,10 @@ public class GolfBallController : MonoBehaviour
 
     void TeleportPlayerToBall()
     {
-       
 
-        // Calculate position behind the ball facing the hole direction
-        Vector3 playerForward = playerOrigin.forward;
-        Vector3 teleportPosition = transform.position - playerForward * teleportOffsetDistance;
 
-        // Keep on ground level
-        teleportPosition.y = playerOrigin.position.y;
-       
+        // ★ 直接用 teleportIndicator 的位置
+        Vector3 teleportPosition = teleportIndicator.transform.position + Vector3.up * 0.55f;
 
         // Perform teleport
         TeleportRequest request = new TeleportRequest()
