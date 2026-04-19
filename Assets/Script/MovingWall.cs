@@ -3,18 +3,18 @@
 public class MovingWall : MonoBehaviour
 {
     [Header("Movement Settings")]
-    public float moveSpeed = 1f;           // 移动速度，每个墙可以不同
-    public float moveDistance = 3f;         // 来回移动的总距离
+    public float moveSpeed = 1f;           
+    public float moveDistance = 3f;        
     public Direction moveDirection = Direction.Left_Right;
 
     [Header("Timing")]
-    public float timeOffset = 0f;          // 时间偏移，让多个墙不同步
+    public float timeOffset = 0f;          
 
     public enum Direction
     {
-        Left_Right,   // X 轴
-        Forward_Back, // Z 轴
-        Up_Down       // Y 轴
+        Left_Right,   
+        Forward_Back, 
+        Up_Down       
     }
 
     private Vector3 startPosition;

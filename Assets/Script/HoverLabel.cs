@@ -5,7 +5,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class HoverLabel : MonoBehaviour
 {
-    public GameObject label;  // 悬浮文字的 GameObject
+    public GameObject label;  
 
     private XRGrabInteractable grabInteractable;
 
@@ -15,7 +15,7 @@ public class HoverLabel : MonoBehaviour
         grabInteractable.hoverEntered.AddListener(OnHoverEnter);
         grabInteractable.hoverExited.AddListener(OnHoverExit);
 
-        label.SetActive(false);  // 一开始隐藏
+        label.SetActive(false);  
     }
 
     void OnHoverEnter(HoverEnterEventArgs args)

@@ -6,7 +6,7 @@ public class GrabMenuItem : MonoBehaviour
 {
     public MenuManager menuManager;
 
-    public enum MenuAction { Play, Tutorial, Settings, DessertCity, FourSeason}
+    public enum MenuAction {Play, Tutorial, Settings, DessertCity, FourSeason}
     public MenuAction action;
 
     private XRGrabInteractable grabInteractable;

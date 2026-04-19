@@ -6,24 +6,24 @@ public class BallIndicator : MonoBehaviour
 {
     [Header("References")]
     public Transform golfBall;
-    public XRGrabInteractable golfClub;    // 拖入球杆
+    public XRGrabInteractable golfClub;    
 
     [Header("Arrow Settings")]
-    public float arrowHeight = 1.0f;       // 箭头在球上方多高
-    public float bobSpeed = 2f;            // 上下浮动速度
-    public float bobAmount = 0.2f;         // 上下浮动幅度
+    public float arrowHeight = 1.0f;       
+    public float bobSpeed = 2f;            
+    public float bobAmount = 0.2f;         
 
     [Header("Visual Objects")]
-    public GameObject arrow;               // 箭头物体
+    public GameObject arrow;             
 
     private bool clubGrabbed = false;
 
     void Start()
     {
-        // 默认隐藏箭头
+        
         arrow.SetActive(false);
 
-        // 订阅球杆抓取事件
+        
         if (golfClub != null)
         {
             golfClub.selectEntered.AddListener(OnClubGrabbed);

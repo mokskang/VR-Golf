@@ -9,7 +9,7 @@ public class SkyboxZone : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             RenderSettings.skybox = skyboxMaterial;
-            DynamicGI.UpdateEnvironment(); // 更新环境光照配合新skybox
+            DynamicGI.UpdateEnvironment(); // update lighting
         }
     }
 }

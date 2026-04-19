@@ -2,10 +2,13 @@
 
 public class HoleDetector : MonoBehaviour
 {
+    public HoleCompleteUI holeCompleteUI;
+
     [Header("Settings")]
     public float ballStopDelay = 0.5f;
-    public float requiredStayTime = 1.5f;    // 需要停留多久才算进洞
-    public float maxBallSpeed = 1.0f;         // 球速低于这个值才开始计时
+    public float requiredStayTime = 1.5f;    
+    public float maxBallSpeed = 1.0f;
+    public float showUIDelay = 2f;
 
     [Header("Particle Effect")]
     public ParticleSystem holeParticle;
@@ -25,7 +28,7 @@ public class HoleDetector : MonoBehaviour
         Rigidbody ballRb = other.GetComponent<Rigidbody>();
         if (ballRb == null) return;
 
-        // 球速度够低才开始计时
+        // ball speed enough slow then start count
         if (ballRb.linearVelocity.magnitude < maxBallSpeed)
         {
             stayTimer += Time.fixedDeltaTime;
@@ -37,22 +40,39 @@ public class HoleDetector : MonoBehaviour
                 currentBall = other.gameObject;
                 StartCoroutine(BallInHole(other.gameObject));
 
+                AudioManager.instance?.PlaySFX(AudioManager.instance.holeSound, transform.position);
+
                 OnBallInHole?.Invoke();
 
                 if (GameManager.instance != null)
                     GameManager.instance.AddScore();
+
+                string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+                int currentScore = PlayerPrefs.GetInt(sceneName + "_score", 0);
+                PlayerPrefs.SetInt(sceneName + "_score", currentScore + 1);
+                PlayerPrefs.Save();
+
+                if (holeCompleteUI != null)
+                    Invoke(nameof(ShowUI), 2f);
+            }
+
+            void ShowUI()
+            {
+                holeCompleteUI.ShowCompleteUI();
             }
         }
         else
         {
-            // 球速太快，重置计时
+            //ball speed too fast reset timer
             stayTimer = 0f;
         }
+
+        
     }
 
     private void OnTriggerExit(Collider other)
     {
-        // 球离开了洞口范围，重置计时
+        //ball leave reset timer
         if (other.CompareTag("GolfBall"))
         {
             stayTimer = 0f;
@@ -82,13 +102,10 @@ public class HoleDetector : MonoBehaviour
             holeParticle.Play();
 
         Debug.Log("Hole complete!");
+
+        yield return new WaitForSeconds(showUIDelay);
+        if (holeCompleteUI != null)
+            holeCompleteUI.ShowCompleteUI();
     }
 
-    // 多洞模式时调用重置
-    public void ResetHole()
-    {
-        hasScored = false;
-        stayTimer = 0f;
-        currentBall = null;
-    }
 }

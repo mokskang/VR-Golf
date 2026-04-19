@@ -1,0 +1,66 @@
+# 3ds Max Wavefront OBJ Exporter v0.94b - (c)2007 guruware
+# File Created: 01.08.2017 10:36:39
+
+newmtl flowe
+	Ns 10.0000
+	Ni 1.5000
+	d 1.0000
+	Tr 1.0000
+	Tf 1.0000 1.0000 1.0000 
+	illum 2
+	Ka 0.0000 0.0000 0.0000
+	Kd 0.8353 0.5882 0.7725
+	Ks 0.0000 0.0000 0.0000
+	Ke 0.0000 0.0000 0.0000
+	map_Ka D:\New folder 2\1fl5.jpg
+	map_Kd D:\New folder 2\1fl5.jpg
+	map_bump -bm 0.3000 D:\New folder 2\1fl5.jpg
+	bump -bm 0.3000 D:\New folder 2\1fl5.jpg
+
+newmtl green
+	Ns 10.0000
+	Ni 1.5000
+	d 1.0000
+	Tr 1.0000
+	Tf 1.0000 1.0000 1.0000 
+	illum 2
+	Ka 0.0000 0.0000 0.0000
+	Kd 0.5216 0.7216 0.5294
+	Ks 0.0000 0.0000 0.0000
+	Ke 0.0000 0.0000 0.0000
+	map_Ka D:\New folder 2\02_tek.jpg
+	map_Kd D:\New folder 2\02_tek.jpg
+	map_bump -bm 0.3000 D:\New folder 2\02_tek.jpg
+	bump -bm 0.3000 D:\New folder 2\02_tek.jpg
+
+newmtl 810
+	Ns 10.0000
+	Ni 1.5000
+	d 1.0000
+	Tr 1.0000
+	Tf 1.0000 1.0000 1.0000 
+	illum 2
+	Ka 0.0000 0.0000 0.0000
+	Kd 0.8157 0.9059 0.7686
+	Ks 0.0000 0.0000 0.0000
+	Ke 0.0000 0.0000 0.0000
+	map_Ka D:\New folder 2\810.jpg
+	map_Kd D:\New folder 2\810.jpg
+	map_bump -bm 0.3000 D:\New folder 2\810.jpg
+	bump -bm 0.3000 D:\New folder 2\810.jpg
+
+newmtl table
+	Ns 55.0000
+	Ni 1.5000
+	d 1.0000
+	Tr 1.0000
+	Tf 1.0000 1.0000 1.0000 
+	illum 2
+	Ka 0.0000 0.0000 0.0000
+	Kd 0.9804 0.9804 0.9804
+	Ks 1.0260 1.0260 1.0260
+	Ke 0.0000 0.0000 0.0000
+	map_Ka D:\New folder 2\באםÿ ס עוננאסמי\wd006c-2.jpg
+	map_Kd D:\New folder 2\באםÿ ס עוננאסמי\wd006c-2.jpg
+	map_bump -bm 0.3000 D:\New folder 2\באםÿ ס עוננאסמי\wd006c-2.jpg
+	bump -bm 0.3000 D:\New folder 2\באםÿ ס עוננאסמי\wd006c-2.jpg
