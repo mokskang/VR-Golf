@@ -14487,6 +14487,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1131628734}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1149160759
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 38.37253
+      objectReference: {fileID: 0}
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 300.34888
+      objectReference: {fileID: 0}
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 25.52034
+      objectReference: {fileID: 0}
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5976766044334816246, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_Name
+      value: XR Device Simulator
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
 --- !u!1 &1165739736
 GameObject:
   m_ObjectHideFlags: 0
@@ -22909,3 +22966,4 @@ SceneRoots:
   - {fileID: 1426422671}
   - {fileID: 1733017358}
   - {fileID: 1071413079}
+  - {fileID: 1149160759}

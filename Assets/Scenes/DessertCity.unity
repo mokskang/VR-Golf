@@ -58904,6 +58904,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 667370859834637641, guid: 4ef0fee8b2639064d92c207c68af5e1f, type: 3}
   m_PrefabInstance: {fileID: 978866495}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2047962146
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 343.28558
+      objectReference: {fileID: 0}
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 301.3947
+      objectReference: {fileID: 0}
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 116.33121
+      objectReference: {fileID: 0}
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3265967542809452538, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5976766044334816246, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
+      propertyPath: m_Name
+      value: XR Device Simulator
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4b2a8d5d641ac034f9abf4cc80f79fcd, type: 3}
 --- !u!4 &2054655177 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5072276377305482316, guid: db9b04104822cd74baf8e21ef750d724, type: 3}
@@ -62179,6 +62236,7 @@ SceneRoots:
   - {fileID: 1858722668}
   - {fileID: 201200610}
   - {fileID: 1737936838}
+  - {fileID: 2047962146}
   - {fileID: 859341251}
   - {fileID: 784111498}
   - {fileID: 1080414014}
