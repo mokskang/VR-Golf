@@ -6,7 +6,7 @@ public class GrabMenuItem : MonoBehaviour
 {
     public MenuManager menuManager;
 
-    public enum MenuAction { Play, Tutorial, Settings }
+    public enum MenuAction { Play, Tutorial, Settings, DessertCity, FourSeason}
     public MenuAction action;
 
     private XRGrabInteractable grabInteractable;
@@ -23,6 +23,12 @@ public class GrabMenuItem : MonoBehaviour
         {
             case MenuAction.Play:
                 menuManager.OnPlayPressed();
+                break;
+            case MenuAction.DessertCity:
+                menuManager.OnDessertCityPressed();
+                break;
+            case MenuAction.FourSeason:
+                menuManager.OnFourSeasonsPressed();
                 break;
             case MenuAction.Tutorial:
                 menuManager.OnTutorialPressed();

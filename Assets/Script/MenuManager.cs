@@ -9,11 +9,24 @@ public class MenuManager : MonoBehaviour
         Debug.Log("Golf Course Pressed");
     }
 
+    public void OnDessertCityPressed()
+    {
+        SceneManager.LoadScene("DessertCity");
+        Debug.Log("Golf Course Pressed");
+    }
+
+    public void OnFourSeasonsPressed()
+    {
+        SceneManager.LoadScene("FourSeason");
+        Debug.Log("Four Season pressed");
+    }
+
     public void OnTutorialPressed()
     {
         SceneManager.LoadScene("Tutorial");
         Debug.Log("Tutorial pressed");
     }
+
 
     public void OnSettingsPressed()
     {
